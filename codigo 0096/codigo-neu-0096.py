@@ -159,33 +159,60 @@ if len(faces_detected) > 0:
     cv2.imshow('9. Recorte de Cara (Cuadro Pequeño) 0096', img_crop)
     cv2.waitKey(0)
 # =====================================================================
-# 6. REDIMENSIONAMIENTO DE IMÁGENES (INTERPOLACIÓN ÓPTIMA)
+# 6. REDIMENSIONAMIENTO DE IMÁGENES (DEL RECORTE PEQUEÑO)
 # =====================================================================
 width, height = 300, 300
 orig_h, orig_w = img_crop.shape[:2]
 
-# Elegir interpolación según si se reduce o se amplía la imagen
+# 6A. Comparación visual de los 4 métodos de interpolación del artículo
+interp_nearest = cv2.resize(img_crop, (width, height), interpolation=cv2.INTER_NEAREST)
+interp_linear  = cv2.resize(img_crop, (width, height), interpolation=cv2.INTER_LINEAR)
+interp_cubic   = cv2.resize(img_crop, (width, height), interpolation=cv2.INTER_CUBIC)
+interp_area    = cv2.resize(img_crop, (width, height), interpolation=cv2.INTER_AREA)
+
+# Etiquetar cada variante para identificarlas en la ventana comparativa
+cv2.putText(interp_nearest, "INTER_NEAREST", (10, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+cv2.putText(interp_linear,  "INTER_LINEAR",  (10, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+cv2.putText(interp_cubic,   "INTER_CUBIC",   (10, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+cv2.putText(interp_area,    "INTER_AREA",    (10, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+
+# Unir en una sola ventana 2x2 para comparar calidad
+fila_superior = np.hstack((interp_nearest, interp_linear))
+fila_inferior = np.hstack((interp_cubic, interp_area))
+comparacion_interp = np.vstack((fila_superior, fila_inferior))
+
+cv2.imshow('10. Comparacion Interpolacion (Recorte Pequeno) 0096', comparacion_interp)
+cv2.waitKey(0)
+
+# 6B. Redimensionamiento óptimo según el tamaño del recorte pequeño
 if orig_w > width or orig_h > height:
-    metodo_interp = cv2.INTER_AREA    # Recomendado para reducir tamaño
+    metodo_interp = cv2.INTER_AREA    # Recomendado por OpenCV para reducir
     nombre_interp = "INTER_AREA (reducción)"
 else:
-    metodo_interp = cv2.INTER_CUBIC   # Recomendado para ampliar con mejor calidad
+    metodo_interp = cv2.INTER_CUBIC   # Recomendado por OpenCV para ampliar con mejor detalle
     nombre_interp = "INTER_CUBIC (ampliación)"
 
-print(f"Redimensionando de {orig_w}x{orig_h} a {width}x{height} usando {nombre_interp}")
+print(f"Redimensionando recorte pequeño ({orig_w}x{orig_h}) a {width}x{height} con {nombre_interp}")
 img_resized = cv2.resize(img_crop, (width, height), interpolation=metodo_interp)
 
-cv2.imshow('10. Redimensionada 300x300 0096', img_resized)
+cv2.imshow('11. Redimensionada Optima 300x300 0096', img_resized)
 cv2.waitKey(0)
 
 # =====================================================================
-# 7. NORMALIZACIÓN VISUAL
+# 7. NORMALIZACIÓN VISUAL (CORRECCIÓN DE CONTRASTE / ILUMINACIÓN)
 # =====================================================================
-norm_img = np.zeros((300, 300))
+norm_img = np.zeros((width, height), dtype=np.uint8)
 norm_img = cv2.normalize(img_resized, norm_img, 0, 255, cv2.NORM_MINMAX)
 
-cv2.imshow('11. Normalizada 0096', norm_img)
+# Mostrar antes (redimensionada) vs después (normalizada) lado a lado
+comparacion_norm = np.hstack((img_resized, norm_img))
+cv2.imshow('12. Antes vs Normalizada (NORM_MINMAX) 0096', comparacion_norm)
 cv2.waitKey(0)
+
+# Guardar también la imagen final lista para red neuronal (300x300 normalizada)
+ruta_final = os.path.join(base_dir, 'resultados', 'final_normalizada_0096.jpg')
+cv2.imwrite(ruta_final, norm_img)
+print(f"Imagen final normalizada guardada en: {ruta_final}")
 
 cv2.destroyAllWindows()
 print("Samuel Martinez NC 0096")

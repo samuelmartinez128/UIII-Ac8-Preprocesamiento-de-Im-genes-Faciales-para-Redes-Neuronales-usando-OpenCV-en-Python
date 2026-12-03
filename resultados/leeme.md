@@ -19,6 +19,6 @@
 ![alt text](image-14.png)
 ![alt text](image-15.png)
 # 6. REDIMENSIONAMIENTO DE IMÁGENES
-![alt text](image-7.png)
+![alt text](image-17.png)
 # 7. NORMALIZACIÓN
-![alt text](image-8.png)
+![alt text](image-18.png)
