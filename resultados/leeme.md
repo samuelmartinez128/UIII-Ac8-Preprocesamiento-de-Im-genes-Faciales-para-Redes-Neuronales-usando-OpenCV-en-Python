@@ -14,6 +14,7 @@
 ![alt text](image-3.png)
 ![alt text](image-4.png)
 ## 4. ENDEREZAR LA IMAGEN (ROTACIÓN)
+![alt text](image-19.png)
 ![alt text](image-12.png)
 # # 5. RECORTE DE LA CARA (CON PADDING)
 ![alt text](image-14.png)

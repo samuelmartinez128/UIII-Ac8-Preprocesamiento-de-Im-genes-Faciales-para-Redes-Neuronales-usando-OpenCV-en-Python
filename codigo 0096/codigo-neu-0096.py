@@ -5,8 +5,7 @@ import math
 
 ## Samuel Martinez NC 0096
 # =====================================================================
-# CONFIGURACIÓN DE RUTAS SEGÚN TU ESTRUCTURA DE CARPETAS
-# =====================================================================
+# CARGAR IMAGEN
 base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ruta_imagen = os.path.join(base_dir, 'resultados', 'oliveira.jpg')
 ruta_guardado = os.path.join(base_dir, 'resultados', 'crop_0096.jpg')
