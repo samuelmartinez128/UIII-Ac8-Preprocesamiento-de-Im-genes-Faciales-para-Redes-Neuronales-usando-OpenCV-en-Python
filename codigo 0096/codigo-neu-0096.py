@@ -128,9 +128,8 @@ if len(faces_detected) > 0:
     
     cv2.imshow('8. Imagen Enderezada 0096', img_rotated)
     cv2.waitKey(0)
-
-  # =====================================================================
-    # 5. RE-DETECCIÓN Y RECORTE DE LA CARA (CON VISUALIZACIÓN DE CUADRADOS)
+# =====================================================================
+    # 5. RE-DETECCIÓN Y RECORTE DE LA CARA (CUADRO PEQUEÑO / EXACTO)
     # =====================================================================
     img_rotated_gray = cv2.cvtColor(img_rotated, cv2.COLOR_BGR2GRAY)
     faces_rotated = face_cascade.detectMultiScale(img_rotated_gray, scaleFactor=1.1, minNeighbors=5)
@@ -138,28 +137,26 @@ if len(faces_detected) > 0:
     if len(faces_rotated) > 0:
         (x, y, w, h) = faces_rotated[0]
 
-    p = 20  # Padding (relleno adicional)
+    p = 20  # Padding (solo para comparar visualmente el cuadro grande)
     y1 = max(0, y - p + 1)
     y2 = min(rows, y + h + p)
     x1 = max(0, x - p + 1)
     x2 = min(cols, x + w + p)
 
-    # Copia para visualizar los 2 cuadros verdes (sin afectar el recorte limpio)
+    # Copia para visualizar ambos cuadros verdes
     img_cuadros = img_rotated.copy()
-    # Cuadro interior: detección exacta del rostro (x, y, w, h)
-    cv2.rectangle(img_cuadros, (x, y), (x + w, y + h), (0, 255, 0), 2)
-    # Cuadro exterior: área con padding (x1, y1, x2, y2)
-    cv2.rectangle(img_cuadros, (x1, y1), (x2, y2), (0, 255, 0), 2)
+    cv2.rectangle(img_cuadros, (x, y), (x + w, y + h), (0, 255, 0), 2)     # Cuadro pequeño (el que se recortará)
+    cv2.rectangle(img_cuadros, (x1, y1), (x2, y2), (0, 255, 0), 2)         # Cuadro grande (con padding)
 
-    cv2.imshow('8.5. Vista Previa Recorte y Padding 0096', img_cuadros)
+    cv2.imshow('8.5. Vista Previa Cuadros 0096', img_cuadros)
     cv2.waitKey(0)
     
-    # Recorte limpio sobre la imagen enderezada original
-    img_crop = img_rotated[y1:y2, x1:x2]
+    # Recorte usando el CUADRO MÁS PEQUEÑO (sin padding)
+    img_crop = img_rotated[y:y+h, x:x+w]
     cv2.imwrite(ruta_guardado, img_crop)
-    print(f"Recorte guardado exitosamente en: {ruta_guardado}")
+    print(f"Recorte exacto (cuadro pequeño) guardado en: {ruta_guardado}")
     
-    cv2.imshow('9. Recorte de Cara 0096', img_crop)
+    cv2.imshow('9. Recorte de Cara (Cuadro Pequeño) 0096', img_crop)
     cv2.waitKey(0)
 # =====================================================================
 # 6. REDIMENSIONAMIENTO DE IMÁGENES (INTERPOLACIÓN ÓPTIMA)

@@ -17,7 +17,7 @@
 ![alt text](image-12.png)
 # # 5. RECORTE DE LA CARA (CON PADDING)
 ![alt text](image-14.png)
-![alt text](image-13.png)
+![alt text](image-15.png)
 # 6. REDIMENSIONAMIENTO DE IMÁGENES
 ![alt text](image-7.png)
 # 7. NORMALIZACIÓN
